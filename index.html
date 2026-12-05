@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculate life assurance and annuity values on the AM92 mortality basis." />
+    <title>AM92 Life Insurance Calculator</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#lifetable">Life Insurance Calculator</a>
+      <nav aria-label="Calculators">
+        <a href="#lifetable" aria-current="page">Lifetable</a>
+        <a href="#joint-contracts">Joint contracts</a>
+        <a href="#unit-linked">Unit-linked</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="lifetable" aria-labelledby="lifetable-title">
+        <header class="intro">
+          <p class="eyebrow">AM92 mortality basis</p>
+          <h1 id="lifetable-title">Lifetable calculator</h1>
+          <p>Find the expected present value of a life assurance contract and its fair annual premium.</p>
+        </header>
+
+        <div class="workspace">
+          <form id="premium-form" class="card" novalidate>
+            <h2>Contract details</h2>
+            <div class="fields">
+              <label>
+                Starting age
+                <input id="start-age" type="number" step="1" value="50" required />
+              </label>
+              <label>
+                Contract end age
+                <input id="end-age" type="number" step="1" value="117" required />
+              </label>
+              <label>
+                Annual interest rate (%)
+                <input id="interest-rate" type="number" step="any" value="4" required />
+              </label>
+              <label>
+                Sum insured
+                <input id="sum-insured" type="number" step="any" value="1000" required />
+              </label>
+            </div>
+            <p class="help">Results update as you edit the contract details.</p>
+            <p id="premium-error" class="error" role="status" hidden></p>
+          </form>
+
+          <section class="card results" aria-labelledby="premium-title" aria-live="polite">
+            <h2 id="premium-title">Fair annual premium</h2>
+            <output id="annual-premium" class="premium" for="start-age end-age interest-rate sum-insured">—</output>
+            <dl>
+              <div>
+                <dt>Assurance EPV</dt>
+                <dd id="assurance-epv">—</dd>
+              </div>
+              <div>
+                <dt>Annuity EPV</dt>
+                <dd id="annuity-epv">—</dd>
+              </div>
+            </dl>
+            <p class="help">The annuity EPV follows the original calculator’s convention: it counts payments only if death occurs within the contract term.</p>
+          </section>
+        </div>
+        <noscript><p>Enable JavaScript to run the calculator.</p></noscript>
+      </section>
+
+      <section id="joint-contracts" aria-labelledby="joint-title" hidden>
+        <header class="intro">
+          <p class="eyebrow">Two-life contracts</p>
+          <h1 id="joint-title">Joint and last-survivor contracts</h1>
+          <p>Use three expected present values to find the fourth. This identity applies to both continuous and discrete contracts.</p>
+        </header>
+        <div class="workspace">
+          <form id="joint-form" class="card" novalidate>
+            <h2>Contract values</h2>
+            <label>
+              Value to calculate
+              <select id="joint-unknown">
+                <option value="joint">Joint</option>
+                <option value="last-survivor">Last survivor</option>
+                <option value="person-one">Person 1</option>
+                <option value="person-two">Person 2</option>
+              </select>
+            </label>
+            <div class="fields">
+              <label hidden>Joint <input id="joint" type="number" step="any" /></label>
+              <label>Last survivor <input id="last-survivor" type="number" step="any" /></label>
+              <label>Person 1 <input id="person-one" type="number" step="any" /></label>
+              <label>Person 2 <input id="person-two" type="number" step="any" /></label>
+            </div>
+          </form>
+          <section class="card results" aria-labelledby="joint-result-title" aria-live="polite">
+            <h2 id="joint-result-title">Joint EPV</h2>
+            <output id="joint-result" class="premium">—</output>
+            <p class="help">E(Joint) + E(Last survivor) = E(Person 1) + E(Person 2)</p>
+            <img id="joint-formula" alt="Joint and last-survivor actuarial notation" />
+          </section>
+        </div>
+      </section>
+
+      <section id="unit-linked" aria-labelledby="unit-linked-title" hidden>
+        <header class="intro">
+          <p class="eyebrow">Unit-linked</p>
+          <h1 id="unit-linked-title">Unit-linked contracts</h1>
+          <p>No browser calculator is available for unit-linked contracts yet.</p>
+        </header>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

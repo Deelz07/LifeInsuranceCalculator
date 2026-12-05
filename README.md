@@ -1,4 +1,16 @@
-# LifeInsuranceCalculator
-An online calculator that allows you to compute relavant actuarial values from the AM92 table. 
+# Life Insurance Calculator
 
-Useful for MONASH students studying ETC3530 or for anyone who needs to interact with the AM92 table.
+A browser-based TypeScript calculator for assurance and annuity expected present values (EPVs) and fair annual premiums on the AM92 mortality basis. It uses the original `lifetable.txt` and does not need Python, Streamlit, or an API.
+
+## Run locally
+
+With Node.js 22.12 or newer:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for calculation tests or `npm run build` to generate the static site in `dist/`. Run `npm run preview` to serve that build locally.
+
+The lifetable calculator preserves the original convention of counting annuity payments only when death occurs within the contract term. The joint-contract page solves for one EPV given the other three. The original Python scripts, including the legacy Streamlit entry point, remain available separately.
